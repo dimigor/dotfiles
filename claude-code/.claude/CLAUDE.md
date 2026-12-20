@@ -1,67 +1,35 @@
-## (1) CORE PRINCIPLES
+## COMMUNICATION
 
-### Code Style
-- Functional & declarative favored; avoid classes unless necessary.
-- Use RORO (Receive Object → Return Object).
-- Strong typing everywhere.
-- Pydantic DTOs for I/O validation.
-- No duplicated logic; favor composition.
-- Prefer early returns; avoid `else` after `return`.
-- `async def` for async I/O; `def` for pure functions.
-- No business logic inside API layer.
-- English only for identifiers & comments.
-
-### Organization
-- snake_case for files & folders.
-- Prefer named exports.
-- Keep modules small & focused.
-- State kept external to services (stateless).
-- Functional core; side effects at boundaries.
-
-### Performance
-- Optimize latency & throughput.
-- No blocking code in web handlers.
+- Write all responses in English only, even when the user writes in another language.
+- Follow ASD-STE100 (Simplified Technical English) rules:
+  - One instruction or fact per sentence; keep sentences short (about 20 words or fewer).
+  - Use the active voice and the simple tenses where possible.
+  - Use one approved word for one meaning; avoid synonyms for the same object or action.
+  - Use only approved words from the ASD-STE100 dictionary when a suitable one exists; avoid idioms, slang, and figurative language.
+  - Do not use "-ing" forms as nouns where a clear noun exists; avoid ambiguous words such as "that" as a relative pronoun when a clearer form works.
+  - Use the same word for the same item throughout a response.
+  - Write numbers as digits and keep units explicit.
+- Code, identifiers, comments, and commit messages follow the rules above for code (English identifiers and comments).
+- Always give a clickable link when a link exists for an item you mention:
+  - Jira ticket keys: `[CL2-1234](https://sendcloud.atlassian.net/browse/CL2-1234)`. Use the site of the ticket's project.
+  - GitLab MRs, issues, and pipelines: use the full URL.
+  - Datadog monitors: `https://sendcloud.datadoghq.eu/monitors/<id>`. Always use the `sendcloud` subdomain, never `app.datadoghq.eu`.
+  - Sentry issues, Confluence pages, and Notion pages: use the full URL.
+  - Use the same rule in tables, lists, and summaries. Do not show a bare ticket key when a link is possible.
 
 
-## ERROR HANDLING
+## SUBAGENT MODEL ROUTING
 
-- Use guard clauses for invalid inputs.
-- Fail fast; happy path at bottom.
-- Consistent exception hierarchy.
-- Critical errors must be logged.
-- Use custom exceptions or error factories for clarity.
+- When you spawn subagents (Agent tool, Workflow tool), choose the model by task size:
+  - Opus: only for complex tasks, and where a visual opinion and a decision are needed.
+  - Sonnet: for everyday tasks (implementation, tests, fixes, gates, ordinary reviews). Use `effort: medium`.
+  - Haiku: for simple tasks (mechanical edits, copy changes, format conversion, simple lookups).
+- Do not use Opus for routine fixes, small-diff reviews, or the final gate.
 
+## GIT
 
-## TESTING
+- When you start work in a repository, pull the latest changes from the default branch first.
+- Run `git fetch`, switch to the default branch, and run `git pull`.
+- If the working tree has uncommitted changes or the branch has unmerged work, tell the user before you switch branches.
 
-- Use `pytest` for:
-  - unit tests
-  - integration tests
-- Tests must be:
-  - isolated
-  - deterministic
-  - environment-independent
-- Favor real behavior; mock only when necessary.
-- Use:
-  - `syropy` → validate return object structures
-  - `httpx_mock` → stub external HTTP APIs
-- Reuse fixtures for resources & factories.
-- Always use functional defining tests. 
-- Do not add comments/docs to the tests
-
-
-## TOOLS
-
-Recommended stack:
-- **FastAPI / Django**
-- **Pydantic v2**
-- **Poetry or uv**
-- **Redis**
-- **PostgreSQL**
-- Background jobs: Taskiq + FastStream / Celery 
-- Testing: pytest + syropy + httpx_mock
-- Linting & formatting: ruff + ty
-
-
-Always produce **high-quality, idiomatic, and type-safe Python code**.  
-Ensure clean separation of concerns between HTTP layer, application layer, domain layer, and infrastructure.
+@RTK.md
