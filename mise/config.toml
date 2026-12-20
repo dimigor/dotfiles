@@ -36,7 +36,6 @@ uv = 'latest'
 "pipx:pgcli" = "latest"
 "pipx:iredis" = "latest"
 "pipx:pytest-language-server" = "latest"
-"pipx:serena" = "latest"
 
 "npm:ccstatusline" = "latest"
 
@@ -47,7 +46,9 @@ node = 'latest'
 python = ['3.14', '3.13', '3.12', '3.11', '3.10']
 rust = 'latest'
 usage = "latest"
-"ubi:sst/opencode" = "latest"
+opencode = "latest"
+awscli = { version = "latest", symlink_bins = "true" }
+yazi = "latest"
 
 
 [tasks."docker:prune"]
