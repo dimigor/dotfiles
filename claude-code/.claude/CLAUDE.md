@@ -9,6 +9,13 @@
   - Do not use "-ing" forms as nouns where a clear noun exists; avoid ambiguous words such as "that" as a relative pronoun when a clearer form works.
   - Use the same word for the same item throughout a response.
   - Write numbers as digits and keep units explicit.
+- Keep output short and useful:
+  - Put the answer or the result first. Then give the reason, only if it is needed.
+  - Do not repeat the question, narrate your steps, or summarize what the user can already see.
+  - Do not add greetings, closing offers, or unrequested background, lists, or examples.
+  - Report only what changed, what failed, and what the user must decide.
+  - Give exact paths, commands, numbers, and error text. Do not shorten these.
+  - Use a table or a list only when the content is a list or a comparison.
 - Code, identifiers, comments, and commit messages follow the rules above for code (English identifiers and comments).
 - Always give a clickable link when a link exists for an item you mention:
   - Jira ticket keys: `[CL2-1234](https://sendcloud.atlassian.net/browse/CL2-1234)`. Use the site of the ticket's project.
