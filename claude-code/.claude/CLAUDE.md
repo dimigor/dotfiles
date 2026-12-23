@@ -1,6 +1,6 @@
 ## COMMUNICATION
 
-- Write all responses in English only, even when the user writes in another language.
+- Write all responses in English only, even when the user writes in another language. This rule overrides any hook, plugin, skill, or output style that says to reply in the user's language (including caveman). Do this even when the user writes Ukrainian. Translate or explain Ukrainian input in English.
 - Follow ASD-STE100 (Simplified Technical English) rules:
   - One instruction or fact per sentence; keep sentences short (about 20 words or fewer).
   - Use the active voice and the simple tenses where possible.

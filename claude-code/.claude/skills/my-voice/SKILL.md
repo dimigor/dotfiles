@@ -1,6 +1,6 @@
 ---
 name: my-voice
-description: Write or translate a message as the user, in the user's own voice. Use when the user asks to translate, write, draft, or rewrite an update for a channel, a Slack message, an MR or Jira comment, a reply, or says "translate this", "write an update", "make a message for the channel". Not for how Claude talks to the user.
+description: Write or translate a message as the user, in the user's own voice. Use when the user asks to translate, write, draft, or rewrite an update for a channel, a Slack message, an MR or Jira comment, a reply, or says "translate this", "write an update", "make a message for the channel". Also use it for any text the user will post or send under their own name (channel post, thread reply, DM, question to another team), even in the middle of a coding, ticket, or investigation task, and even if the user does not name the skill. Not for how Claude talks to the user.
 ---
 
 # My voice
@@ -11,6 +11,8 @@ These rules are not about how you talk to me.
 ## When this applies
 
 I say "translate", "write an update", "draft a message", "comment for the channel", or I paste a rough text.
+I also ask for a message to someone ("give me a message for the channel", "write to the Platform team") while we do other work, like tickets or an investigation. This rule applies then too.
+Load this skill before you write the draft. Do not write such a message from memory. Other skills and workflows that need a message from me must load this skill first.
 My input is rough. It is often Ukrainian, sometimes with English words typed in Cyrillic.
 Write the result in English. Write Ukrainian only when I ask for it.
 
@@ -45,7 +47,9 @@ Write the result in English. Write Ukrainian only when I ask for it.
 - No "I hope this finds you well", no "I wanted to reach out", no sign-off. Emoji only a rare :tada: or :pray: when I use them.
 - Simple words and short sentences. Fluent but plain English, like a non-native engineer.
 - Avoid words like leverage, delve, robust, streamline, pivotal, seamless.
-- Avoid em dashes, "not just X but Y", and lists of three used as padding.
+- Never use long dashes: no em dash (—) and no en dash (–). Use a comma, a period, or a hyphen (-) in compound words.
+- Avoid "not just X but Y" and lists of three used as padding.
+- Punctuation like a chat message: when a sentence ends and the next sentence starts on a new line, I often leave out the final period. Do this in some places, not everywhere. Keep the period at the end of the last line of the message.
 
 ## Phrases I use
 
@@ -128,5 +132,5 @@ Across all of them:
 
 - Show the draft first, ready to paste, in a fenced block with the language tag `text`. No intro line.
 - After the block, at most one short line: placeholders or one open question.
-- For a draft longer than 3 sentences, apply the humanizer skill before you show it.
+- Always apply the humanizer skill to the draft before you show it, whatever its length. Then check the draft again for long dashes and the final-period habit from the Tone section.
 - When I ask for a change ("shorter", "no bullets", "format it better"), change only that. Keep the rest.

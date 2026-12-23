@@ -100,41 +100,7 @@ export VISUAL=nvim
 # opencode
 export PATH=/Users/d.gorbachevskyy/.opencode/bin:$PATH
 
-# orca: on cd, register the git root (or the plain directory) as a project, then focus its terminal (create one only if none)
-orca_auto_project() {
-  [[ -n "$ORCA_TERMINAL_HANDLE" ]] || return
-  local root kind
-  if root=$(git rev-parse --show-toplevel 2>/dev/null); then
-    kind=git
-  else
-    root=$PWD
-    kind=folder
-  fi
-  [[ "$root" == "$HOME" || "$root" == "/" ]] && return
-  [[ "$root" == "${_orca_last_root:-}" ]] && return
-  _orca_last_root=$root
-  [[ "${ORCA_WORKTREE_ID##*::}" == "$root" ]] && return
-  {
-    local id selector
-    id=$(orca repo list --json 2>/dev/null | jq -r --arg p "$root" '.result.repos[] | select(.path == $p) | .id' | head -n1)
-    if [[ -z "$id" ]]; then
-      orca repo add --path "$root" --kind "$kind" --json >/dev/null 2>&1
-      id=$(orca repo list --json 2>/dev/null | jq -r --arg p "$root" '.result.repos[] | select(.path == $p) | .id' | head -n1)
-    fi
-    [[ -n "$id" ]] || return
-    local handle
-    handle=$(orca terminal list --json 2>/dev/null | jq -r --arg p "$root" '[.result.terminals[] | select(.worktreePath == $p)] | first | .handle // empty')
-    if [[ -n "$handle" ]]; then
-      orca terminal switch --terminal "$handle" --json >/dev/null 2>&1
-      return
-    fi
-    selector="path:$root"
-    [[ "$kind" == folder ]] && selector="folder:$id"
-    orca terminal create --worktree "$selector" --focus --json >/dev/null 2>&1
-  } &!
-}
 autoload -Uz add-zsh-hook
-add-zsh-hook chpwd orca_auto_project
 
 # herdr-app: remember the last dev command of each terminal, to restore it with cmd-shift-t
 if [[ -n "$HC_TERMINAL_ID" ]]; then
